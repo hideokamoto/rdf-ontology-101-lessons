@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>業務アプリをつなぐグラフ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top bar">
+  <h1>社内業務ポータル</h1>
+  <p class="who" id="who"></p>
+</header>
+<p class="notice">架空の会社のデモです。人も製品も実在しません。</p>
+
+<nav class="tabs" aria-label="画面の切り替え">
+  <a href="#room" data-tab="room">会議室の申請</a>
+</nav>
+
+<main>
+  <section id="view-room" class="view" hidden>
+    <div class="check-grid">
+      <form id="room-form" class="draft-form">
+        <h2>会議室の利用申請</h2>
+        <label for="room-room">部屋</label>
+        <select id="room-room" required></select>
+        <label for="room-day">曜日</label>
+        <select id="room-day" required></select>
+        <label for="room-hour">開始時</label>
+        <select id="room-hour" required></select>
+        <label for="room-project">案件（任意）</label>
+        <select id="room-project"></select>
+        <label for="room-purpose">用件</label>
+        <input id="room-purpose" type="text" autocomplete="off" required>
+        <div class="presets"><button type="submit" class="primary">確認する</button></div>
+      </form>
+      <div class="draft-result" id="room-result"></div>
+    </div>
+    <section id="room-history"></section>
+  </section>
+</main>
+
+<p class="load-error" id="load-error" hidden></p>
+
+<script type="module" src="src/ui.ts"></script>
+</body>
+</html>

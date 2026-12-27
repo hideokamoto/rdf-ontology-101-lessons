@@ -1,0 +1,24 @@
+{
+  "name": "gyomu-graph",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node tools/gen.ts",
+    "test": "node --test test/check.test.ts",
+    "typecheck": "tsc",
+    "start": "vite --port 8765 --strictPort",
+    "build": "vite build --base ./"
+  },
+  "dependencies": {
+    "n3": "1.26.0"
+  },
+  "devDependencies": {
+    "@types/n3": "1.26.6",
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

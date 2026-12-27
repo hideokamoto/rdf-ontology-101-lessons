@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>業務アプリをつなぐグラフ</title>
+<meta name="claude:search" content="架空の会社の社内業務ポータルのデモ。会議室の利用申請で、同じ枠の定例との重なり、空いている時間、申請を知らせる相手を確認できる。受注から不足している部品を調べ、仕入先ごとの発注書を作って登録できる。RDF とオントロジーの入門シリーズを完走したときに出来上がるサンプルアプリ。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top bar">
+  <h1>社内業務ポータル</h1>
+  <p class="who" id="who"></p>
+</header>
+<p class="notice">架空の会社のデモです。人も製品も実在しません。</p>
+
+<nav class="tabs" aria-label="画面の切り替え">
+  <a href="#room" data-tab="room">会議室の申請</a>
+  <a href="#order" data-tab="order">受注の手配</a>
+  <a href="#ask" data-tab="ask" id="tab-ask" hidden>アシスタント</a>
+</nav>
+
+<main>
+  <section id="view-room" class="view" hidden>
+    <div class="check-grid">
+      <form id="room-form" class="draft-form">
+        <h2>会議室の利用申請</h2>
+        <label for="room-room">部屋</label>
+        <select id="room-room" required></select>
+        <label for="room-day">曜日</label>
+        <select id="room-day" required></select>
+        <label for="room-hour">開始時</label>
+        <select id="room-hour" required></select>
+        <label for="room-project">案件（任意）</label>
+        <select id="room-project"></select>
+        <label for="room-purpose">用件</label>
+        <input id="room-purpose" type="text" autocomplete="off" required>
+        <div class="presets"><button type="submit" class="primary">確認する</button></div>
+      </form>
+      <div class="draft-result" id="room-result"></div>
+    </div>
+    <section id="room-history"></section>
+  </section>
+
+  <section id="view-order" class="view" hidden>
+    <form id="order-form" class="free-form">
+      <label for="order-pick">未出荷の受注</label>
+      <select id="order-pick" required></select>
+      <button type="submit" class="primary">不足を調べる</button>
+    </form>
+    <div id="order-result" class="draft-result"></div>
+    <div id="po-list" class="draft-result"></div>
+  </section>
+
+  <section id="view-ask" class="view" hidden>
+    <form id="free-form" class="free-form">
+      <label class="sr" for="free-input">頼みごと</label>
+      <input id="free-input" type="text" placeholder="例：O-1006 に足りない部品を教えて" autocomplete="off">
+      <button type="submit" id="free-submit" class="primary">頼む</button>
+    </form>
+    <div id="free-result" class="free-result" hidden>
+      <p id="free-answer" class="free-answer"></p>
+    </div>
+  </section>
+</main>
+
+<p class="load-error" id="load-error" hidden></p>
+
+<script type="module" src="src/ui.ts"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# W3C の Organization Ontology（2014年勧告、http://www.w3.org/ns/org#）が配っている決まりの抜粋。
+# 部署の上下を推移性でたどる2本だけを、書き換えずに抜き出した。出典: https://www.w3.org/ns/org.ttl
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+org:subOrganizationOf rdfs:subPropertyOf org:transitiveSubOrganizationOf .
+org:transitiveSubOrganizationOf a owl:TransitiveProperty .

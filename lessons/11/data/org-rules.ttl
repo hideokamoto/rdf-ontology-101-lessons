@@ -1,0 +1,13 @@
+# W3C の Organization Ontology（2014年勧告、http://www.w3.org/ns/org#）が配っている決まりの抜粋。
+# 部署と所属に関わる7本だけを、書き換えずに抜き出した。ポータルの画面の答えを変えるのは、推移性を作る2本（いちばん上の subPropertyOf と、TransitiveProperty）。出典: https://www.w3.org/ns/org.ttl
+@prefix org:  <http://www.w3.org/ns/org#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+org:subOrganizationOf rdfs:subPropertyOf org:transitiveSubOrganizationOf ;
+    owl:inverseOf org:hasSubOrganization .
+org:transitiveSubOrganizationOf a owl:TransitiveProperty .
+org:headOf rdfs:subPropertyOf org:memberOf .
+org:memberOf owl:inverseOf org:hasMember .
+org:OrganizationalUnit rdfs:subClassOf org:Organization .
+org:FormalOrganization rdfs:subClassOf org:Organization .

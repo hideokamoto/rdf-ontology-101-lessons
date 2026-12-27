@@ -1,0 +1,185 @@
+// グラフをたどる関数。画面も、テストも、Claude に渡すツールも、ここの関数を呼ぶ。
+// どの関数も world.graph にあるトリプルだけで答える。トリプルがなければ、空や null を返す。
+
+import { NS, RDF_TYPE, isLiteral, literalParts } from './engine.ts';
+import type { Graph } from './engine.ts';
+
+const { v, org, schema } = NS;
+
+/** グラフをたどる関数に渡すもの */
+export type World = { graph: Graph };
+
+const textOf = (g: Graph, s: string, p: string) => {
+  const o = g.objects(s, p).find(isLiteral);
+  return o ? literalParts(o).value : '';
+};
+const numberOf = (g: Graph, s: string, p: string) => {
+  const t = textOf(g, s, p);
+  return t === '' ? null : Number(t);
+};
+const first = (g: Graph, s: string, p: string) => g.match(s, p, null).find((t) => !isLiteral(t.o))?.o ?? null;
+const isWritten = (g: Graph, s: string, p: string, o: string) => g.has(s, p, o);
+const codeOf = (u: string) => u.slice(u.lastIndexOf('/') + 1);
+export const nameOf = (world: World, u: string) => textOf(world.graph, u, schema + 'name') || codeOf(u);
+
+/** 答えの根拠にしたトリプル。導いたものには、決まりの名前と、元になったトリプルが付く */
+export type Evidence = {
+  triple: string[];
+  how: string;
+  source?: string;
+  rule?: string;
+  from?: string[][];
+};
+/** そのトリプルが、どのアプリに書いてあるか。なければ null */
+export function evidence(world: World, s: string, p: string, o: string): Evidence | null {
+  const t = world.graph.get(s, p, o);
+  if (!t) return null;
+  return { triple: [s, p, o], how: '書いてある', source: t.source };
+}
+/** 主語、述語、目的語の3つ組 */
+type Spo = [string, string, string];
+const evs = (world: World, list: Spo[]) => list.map(([s, p, o]) => evidence(world, s, p, o)).filter((e) => e !== null);
+
+// ---- 人 ----
+
+/** URI から、1人分の情報を読む。社員番号の URI とログインIDの URI は、別の人として扱う */
+export function person(world: World, u: string) {
+  const g = world.graph;
+  const ids = [u];
+  const emp = ids.find((x) => isWritten(g, x, RDF_TYPE, v + '社員')) ?? null;
+  const user = ids.find((x) => isWritten(g, x, RDF_TYPE, v + '利用者')) ?? null;
+  const unitTriple = emp ? g.match(emp, org + 'memberOf', null).find((t) => t.source === 'jinji') : null;
+  const unit = unitTriple ? unitTriple.o : null;
+  return {
+    uri: emp ?? u,
+    ids,
+    no: emp ? codeOf(emp) : '',
+    login: user ? codeOf(user) : '',
+    name: textOf(g, emp ?? u, schema + 'name') || codeOf(u),
+    title: emp ? textOf(g, emp, v + '役職') : '',
+    unit: unit ? { uri: unit, name: nameOf(world, unit) } : null,
+    linked: Boolean(emp && user),
+  };
+}
+
+/** 1人分の情報。person が返すものの型 */
+export type Person = ReturnType<typeof person>;
+
+export function findPeople(world: World, text: string) {
+  const q = text.trim().toLowerCase();
+  if (!q) return [];
+  const hits = new Map<string, Person>();
+  for (const type of ['社員', '利用者']) {
+    for (const u of world.graph.subjects(RDF_TYPE, v + type)) {
+      if (!isWritten(world.graph, u, RDF_TYPE, v + type)) continue;
+      const p = person(world, u);
+      if (hits.has(p.uri)) continue;
+      if ([p.name.replace(/\s/g, ''), p.no, p.login].some((x) => x.toLowerCase().includes(q.replace(/\s/g, '')))) hits.set(p.uri, p);
+    }
+  }
+  return [...hits.values()].slice(0, 20);
+}
+
+function headOf(world: World, unit: string) {
+  const h = world.graph.match(null, org + 'headOf', unit)[0]?.s;
+  return h ? { who: person(world, h), evidence: evs(world, [[h, org + 'headOf', unit]]) } : null;
+}
+
+/** その部署に、直接所属する人 */
+export function membersUnder(world: World, unit: string) {
+  return world.graph
+    .subjects(org + 'memberOf', unit)
+    .map((m) => ({ who: person(world, m), evidence: evs(world, [[m, org + 'memberOf', unit]]) }));
+}
+
+// ---- 会議室の申請 ----
+
+export const DAYS = ['月', '火', '水', '木', '金'];
+export const HOURS = [9, 10, 11, 13, 14, 15, 16];
+
+export function listRooms(world: World) {
+  const g = world.graph;
+  return g
+    .subjects(RDF_TYPE, v + '会議室')
+    .map((u) => ({ uri: u, id: codeOf(u), name: nameOf(world, u), capacity: numberOf(g, u, v + '定員'), floor: numberOf(g, u, v + '階') }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+export function listProjects(world: World) {
+  return world.graph
+    .subjects(RDF_TYPE, v + '案件')
+    .map((u) => ({ uri: u, id: codeOf(u), name: nameOf(world, u) }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+const ROLE_ORDER = ['調整', '管理', '設備', '連絡', '案件'];
+
+/** 会議室の利用申請。applicant、room、project は URI。project は無くてもよい */
+export type RoomRequest = { applicant: string; room: string; day: string; hour: number; project?: string | null };
+/** 関係者1人と、関係する理由 */
+type Stakeholder = { who: Person; reasons: { role: string; text: string; evidence: Evidence[] }[] };
+
+/** 会議室の利用申請について、承認者と、承認経路には載らない関係者を返す */
+export function roomRequest(world: World, request: RoomRequest) {
+  const g = world.graph;
+  const applicant = person(world, request.applicant);
+  const approverUri = first(g, request.applicant, v + '承認者');
+  const approver = approverUri
+    ? { who: person(world, approverUri), evidence: evs(world, [[request.applicant, v + '承認者', approverUri]]) }
+    : null;
+
+  const people = new Map<string, Stakeholder>();
+  const note = (who: Person, role: string, text: string, proof: Evidence[]) => {
+    if (who.uri === applicant.uri) return;
+    const entry = people.get(who.uri) ?? { who, reasons: [] };
+    people.set(who.uri, entry);
+    if (!entry.reasons.some((r) => r.role === role && r.text === text)) entry.reasons.push({ role, text, evidence: proof });
+  };
+
+  // 1. 同じ部屋・同じ枠の定例予約
+  const conflicts: { uri: string; name: string; by: { uri: string; name: string }; participants: number }[] = [];
+  // ここに、同じ部屋・同じ枠の定例予約を探す処理を書く
+
+  // 2. 部屋の管理部署の長
+  const manager = first(g, request.room, v + '管理部署');
+  const managerHead = manager ? headOf(world, manager) : null;
+  if (manager && managerHead) {
+    note(managerHead.who, '管理', `部屋の管理部署（${nameOf(world, manager)}）の長`, [...evs(world, [[request.room, v + '管理部署', manager]]), ...managerHead.evidence]);
+  }
+
+  // 3. 部屋にある設備の管理担当
+  for (const q of g.subjects(v + '設置場所', request.room)) {
+    const keeper = first(g, q, v + '管理担当');
+    if (keeper) note(person(world, keeper), '設備', `設備「${nameOf(world, q)}」の管理担当`, evs(world, [[q, v + '設置場所', request.room], [q, v + '管理担当', keeper]]));
+  }
+
+  // 4. 申請に案件が付いていれば、そのメンバー
+  if (request.project) {
+    for (const m of g.objects(request.project, v + 'メンバー')) {
+      note(person(world, m), '案件', `案件「${nameOf(world, request.project)}」のメンバー`, evs(world, [[request.project, v + 'メンバー', m]]));
+    }
+  }
+
+  const rank = (e: Stakeholder) => Math.min(...e.reasons.map((r) => ROLE_ORDER.indexOf(r.role)));
+  const stakeholders = [...people.values()].sort((a, b) => rank(a) - rank(b) || a.who.name.localeCompare(b.who.name, 'ja'));
+  const count = (role: string) => stakeholders.filter((e) => e.reasons.some((r) => r.role === role)).length;
+  return {
+    applicant,
+    approver,
+    conflicts,
+    stakeholders,
+    summary: {
+      total: stakeholders.length,
+      byRole: Object.fromEntries(ROLE_ORDER.map((r) => [r, count(r)])),
+      unitUnknown: stakeholders.filter((e) => !e.who.unit).length,
+    },
+  };
+}
+
+// ここに、空いている開始時を返す関数 freeHours を書く
+
+/** その人がメンバーになっている案件 */
+export function projectsOf(world: World, userUri: string) {
+  const ids = new Set([userUri]);
+  return listProjects(world).filter((p) => world.graph.objects(p.uri, v + 'メンバー').some((m) => ids.has(m)));
+}

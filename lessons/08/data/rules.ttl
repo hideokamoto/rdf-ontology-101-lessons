@@ -1,0 +1,8 @@
+# この会社が自分で書いた決まり。組織の語彙と同じ書き方を、部品にも使っている。
+@prefix v:    <https://example.com/gyomu/vocab#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# 部品表に書いてあるのは「直接の部品」だけ。その先の階層は、ここから導く。
+v:直接の部品 rdfs:subPropertyOf v:部品 .
+v:部品 a owl:TransitiveProperty .

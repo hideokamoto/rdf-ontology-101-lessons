@@ -1,0 +1,196 @@
+// 画面。グラフをたどる処理は tools.ts にあり、ここは表示と操作だけを受け持つ。
+
+import { TEXT_FILES, buildWorld } from './model.ts';
+import { uri } from './mapping.ts';
+import * as tools from './tools.ts';
+
+/** data/ の中身。Vite が、ファイルの文字をそのまま読み込む */
+const files = import.meta.glob<string>('../data/*', { query: '?raw', import: 'default', eager: true });
+
+/** 画面の要素を id で取る。入力欄のときは、$<HTMLInputElement>('…') のように種類を書く */
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const ME = 'inoue02';
+
+// room: 入力中の申請 / checked: 確認した申請 / applications: 出した申請
+type RoomForm = { room: string; day: string; hour: string; project: string; purpose: string };
+type Application = { slot: string; purpose: string; approver: string; notified: number };
+type State = {
+  room: RoomForm;
+  checked: RoomForm | null;
+  applications: Application[];
+};
+const state: State = {
+  room: { room: '', day: '', hour: '', project: '', purpose: '' },
+  checked: null,
+  applications: [],
+};
+
+let world: ReturnType<typeof buildWorld>;
+
+/** 要素の中に入れられるもの。null や false は何も出さない */
+type Child = Node | string | number | false | null | undefined | Child[];
+
+/** 要素を作る。文字は必ず textContent で入れる */
+function h(tag: string, attrs: Record<string, any> = {}, ...children: Child[]) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value === false || value === null || value === undefined) continue;
+    if (key === 'class') el.className = value;
+    else if (key.startsWith('on')) el.addEventListener(key.slice(2), value);
+    else el.setAttribute(key, value === true ? '' : value);
+  }
+  for (const child of (children as any[]).flat(Infinity)) {
+    if (child === null || child === undefined || child === false) continue;
+    el.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return el;
+}
+const fillSelect = (id: string, placeholder: string, options: (string | number)[][], value: string) => {
+  $(id).replaceChildren(h('option', { value: '' }, placeholder), ...options.map(([v, text]) => h('option', { value: v, selected: String(v) === String(value) }, text)));
+};
+const table = (head: string[], rows: Child[][]) =>
+  h('table', {}, h('thead', {}, h('tr', {}, head.map((x) => h('th', {}, x)))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, c))))));
+const unitLabel = (p: tools.Person) => [p.unit?.name, p.title].filter(Boolean).join('・');
+const personLine = (p: tools.Person, why?: string) => h('li', {}, h('span', {}, p.name), unitLabel(p) ? h('span', { class: 'why' }, unitLabel(p)) : null, why ? h('span', { class: 'why' }, why) : null);
+
+// ---- 会議室の申請 ----
+
+function renderRoomForm() {
+  const r = state.room;
+  fillSelect('room-room', '選んでください', tools.listRooms(world).map((x) => [x.id, `${x.name}（${x.floor}階・${x.capacity}人）`]), r.room);
+  fillSelect('room-day', '選んでください', tools.DAYS.map((d) => [d, `${d}曜`]), r.day);
+  fillSelect('room-hour', '選んでください', tools.HOURS.map((x) => [x, `${x}時〜`]), r.hour);
+  fillSelect('room-project', '付けない', tools.projectsOf(world, uri.user(ME)).map((p) => [p.id, p.name]), r.project);
+  $<HTMLInputElement>('room-purpose').value = r.purpose;
+}
+
+function renderRoomResult() {
+  const c = state.checked;
+  if (!c) {
+    $('room-result').replaceChildren();
+    return;
+  }
+  const r = tools.roomRequest(world, { applicant: uri.user(ME), room: uri.room(c.room), day: c.day, hour: Number(c.hour), project: c.project ? uri.project(c.project) : null });
+  const roomName = tools.nameOf(world, uri.room(c.room));
+  const slot = `${roomName}　${c.day}曜 ${c.hour}時〜`;
+  const withRole = (role: string) => r.stakeholders.filter((e) => e.reasons.some((x) => x.role === role));
+  const whyOf = (e: (typeof r.stakeholders)[number], role: string) => e.reasons.filter((x) => x.role === role).map((x) => x.text).join('、');
+  const blocks: Node[] = [];
+
+  if (r.conflicts.length) {
+    const free = tools.freeHours(world, uri.room(c.room), c.day);
+    blocks.push(
+      h('div', { class: 'verdict fail' }, `${slot} は、毎週の定例が入っています。`, h('small', {}, r.conflicts.map((x) => `${x.name}（${x.by.name}・${x.participants}人）`).join('、'))),
+      h(
+        'div',
+        { class: 'panel' },
+        h('h3', {}, '同じ曜日で空いている時間'),
+        free.length
+          ? h('div', { class: 'actions' }, free.map((x) => h('button', { type: 'button', class: 'quiet', onclick: () => recheck({ hour: String(x) }) }, `${x}時〜`)))
+          : h('p', { class: 'empty' }, 'この曜日は空きがありません。'),
+        h('h3', {}, 'この時間のまま使うなら、先に相談する相手'),
+        h('ul', { class: 'people' }, withRole('調整').map((e) => personLine(e.who, whyOf(e, '調整')))),
+      ),
+    );
+  } else {
+    blocks.push(h('div', { class: 'verdict pass' }, `${slot} は空いています。`));
+  }
+
+  const notify = [...withRole('管理'), ...withRole('設備')].filter((e, i, list) => list.findIndex((x) => x.who.uri === e.who.uri) === i);
+  const members = withRole('案件');
+  const attendees = withRole('連絡');
+  blocks.push(
+    h(
+      'div',
+      { class: 'panel' },
+      h('h3', {}, '承認者'),
+      r.approver ? h('ul', { class: 'people' }, personLine(r.approver.who)) : h('p', { class: 'empty' }, '承認者が登録されていません。総務課に確認してください。'),
+      h('h3', {}, '申請と同時に知らせる相手'),
+      h('ul', { class: 'people' }, notify.map((e) => personLine(e.who, e.reasons.filter((x) => x.role !== '連絡' && x.role !== '案件').map((x) => x.text).join('、')))),
+      members.length ? h('details', {}, h('summary', {}, `案件のメンバー ${members.length} 人にも知らせます`), h('ul', { class: 'people' }, members.map((e) => personLine(e.who)))) : null,
+      attendees.length ? h('details', {}, h('summary', {}, `定例の参加者 ${attendees.length} 人にも知らせます`), h('ul', { class: 'people' }, attendees.map((e) => personLine(e.who)))) : null,
+      h(
+        'div',
+        { class: 'actions' },
+        h('button', { type: 'button', class: 'primary', onclick: () => apply(r, slot) }, r.conflicts.length ? '相談済みとして申請する' : '申請する'),
+      ),
+    ),
+  );
+  $('room-result').replaceChildren(...blocks);
+}
+
+function renderRoomHistory() {
+  $('room-history').replaceChildren(
+    ...(state.applications.length
+      ? [
+          h('h2', {}, '出した申請'),
+          h('div', { class: 'table-wrap' }, table(['内容', '用件', '状態', '知らせた人数'], state.applications.map((a) => [a.slot, a.purpose, `承認待ち（${a.approver}）`, `${a.notified} 人`]))),
+        ]
+      : []),
+  );
+}
+
+function recheck(patch: Partial<RoomForm>) {
+  state.room = { ...state.room, ...patch };
+  state.checked = { ...state.room };
+  renderRoom();
+}
+function apply(r: ReturnType<typeof tools.roomRequest>, slot: string) {
+  state.applications = [{ slot, purpose: state.checked?.purpose ?? '', approver: r.approver?.who.name ?? '未登録', notified: r.stakeholders.length }, ...state.applications];
+  state.room = { room: '', day: '', hour: '', project: '', purpose: '' };
+  state.checked = null;
+  renderRoom();
+}
+function renderRoom() {
+  renderRoomForm();
+  renderRoomResult();
+  renderRoomHistory();
+}
+
+// ---- 全体 ----
+
+function render() {
+  const tabs = ['room'];
+  const tab = tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'room';
+  for (const name of tabs) $(`view-${name}`).hidden = name !== tab;
+  for (const link of document.querySelectorAll<HTMLElement>('.tabs a')) {
+    if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  if (tab === 'room') renderRoom();
+}
+
+function bind() {
+  window.addEventListener('hashchange', render);
+  for (const key of ['room', 'day', 'hour', 'project', 'purpose']) {
+    const field = $<HTMLInputElement | HTMLSelectElement>(`room-${key}`);
+    field.addEventListener('input', () => {
+      state.room = { ...state.room, [key]: field.value };
+    });
+  }
+  $('room-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    recheck({});
+  });
+}
+
+async function start() {
+  try {
+    const get = (path: string) => {
+      const text = files[`../${path}`];
+      if (text === undefined) throw new Error(`${path} がありません`);
+      return text;
+    };
+    world = buildWorld({ apps: JSON.parse(get('data/apps.json')).apps, texts: Object.fromEntries(TEXT_FILES.map((f) => [f.id, get(f.path)])) });
+  } catch (error) {
+    $('load-error').hidden = false;
+    $('load-error').textContent = `データを読み込めませんでした。ページを開き直してください。（${error instanceof Error ? error.message : error}）`;
+    return;
+  }
+  const me = tools.person(world, uri.user(ME));
+  $('who').textContent = `${me.name}（${me.unit?.name ?? ''}）でログイン中`;
+  bind();
+  render();
+}
+
+start();

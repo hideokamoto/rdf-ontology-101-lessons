@@ -1,0 +1,3069 @@
+{
+ "apps": [
+  {
+   "id": "jinji",
+   "label": "人事マスタ",
+   "note": "社員番号で管理",
+   "fields": [
+    [
+     "no",
+     "社員番号"
+    ],
+    [
+     "name",
+     "氏名"
+    ],
+    [
+     "unit",
+     "所属部署"
+    ],
+    [
+     "title",
+     "役職"
+    ]
+   ],
+   "records": [
+    {
+     "no": "E001",
+     "name": "佐藤 葵",
+     "unit": "U00",
+     "title": "社長"
+    },
+    {
+     "no": "E002",
+     "name": "鈴木 樹",
+     "unit": "U10",
+     "title": "本部長"
+    },
+    {
+     "no": "E003",
+     "name": "高橋 澪",
+     "unit": "U20",
+     "title": "本部長"
+    },
+    {
+     "no": "E004",
+     "name": "田中 芽依",
+     "unit": "U30",
+     "title": "本部長"
+    },
+    {
+     "no": "E005",
+     "name": "伊藤 颯",
+     "unit": "U40",
+     "title": "本部長"
+    },
+    {
+     "no": "E006",
+     "name": "渡辺 湊",
+     "unit": "U11",
+     "title": "課長"
+    },
+    {
+     "no": "E007",
+     "name": "山本 咲良",
+     "unit": "U11",
+     "title": "主任"
+    },
+    {
+     "no": "E008",
+     "name": "中村 凛",
+     "unit": "U11",
+     "title": "担当"
+    },
+    {
+     "no": "E009",
+     "name": "小林 大和",
+     "unit": "U11",
+     "title": "担当"
+    },
+    {
+     "no": "E010",
+     "name": "加藤 陽向",
+     "unit": "U11",
+     "title": "担当"
+    },
+    {
+     "no": "E011",
+     "name": "吉田 莉子",
+     "unit": "U11",
+     "title": "担当"
+    },
+    {
+     "no": "E012",
+     "name": "山田 結衣",
+     "unit": "U12",
+     "title": "課長"
+    },
+    {
+     "no": "E013",
+     "name": "佐々木 悠真",
+     "unit": "U12",
+     "title": "主任"
+    },
+    {
+     "no": "E014",
+     "name": "山口 蓮",
+     "unit": "U12",
+     "title": "担当"
+    },
+    {
+     "no": "E015",
+     "name": "松本 紬",
+     "unit": "U12",
+     "title": "担当"
+    },
+    {
+     "no": "E016",
+     "name": "井上 葵",
+     "unit": "U12",
+     "title": "担当"
+    },
+    {
+     "no": "E017",
+     "name": "木村 樹",
+     "unit": "U13",
+     "title": "課長"
+    },
+    {
+     "no": "E018",
+     "name": "林 澪",
+     "unit": "U13",
+     "title": "主任"
+    },
+    {
+     "no": "E019",
+     "name": "斎藤 芽依",
+     "unit": "U13",
+     "title": "担当"
+    },
+    {
+     "no": "E020",
+     "name": "清水 颯",
+     "unit": "U21",
+     "title": "課長"
+    },
+    {
+     "no": "E021",
+     "name": "佐藤 芽依",
+     "unit": "U21",
+     "title": "主任"
+    },
+    {
+     "no": "E022",
+     "name": "鈴木 颯",
+     "unit": "U21",
+     "title": "担当"
+    },
+    {
+     "no": "E023",
+     "name": "高橋 湊",
+     "unit": "U21",
+     "title": "担当"
+    },
+    {
+     "no": "E024",
+     "name": "田中 咲良",
+     "unit": "U21",
+     "title": "担当"
+    },
+    {
+     "no": "E025",
+     "name": "伊藤 凛",
+     "unit": "U21",
+     "title": "担当"
+    },
+    {
+     "no": "E026",
+     "name": "渡辺 大和",
+     "unit": "U21",
+     "title": "担当"
+    },
+    {
+     "no": "E027",
+     "name": "山本 陽向",
+     "unit": "U22",
+     "title": "課長"
+    },
+    {
+     "no": "E028",
+     "name": "中村 莉子",
+     "unit": "U22",
+     "title": "主任"
+    },
+    {
+     "no": "E029",
+     "name": "小林 結衣",
+     "unit": "U22",
+     "title": "担当"
+    },
+    {
+     "no": "E030",
+     "name": "加藤 悠真",
+     "unit": "U22",
+     "title": "担当"
+    },
+    {
+     "no": "E031",
+     "name": "吉田 蓮",
+     "unit": "U23",
+     "title": "課長"
+    },
+    {
+     "no": "E032",
+     "name": "山田 紬",
+     "unit": "U23",
+     "title": "主任"
+    },
+    {
+     "no": "E033",
+     "name": "佐々木 葵",
+     "unit": "U23",
+     "title": "担当"
+    },
+    {
+     "no": "E034",
+     "name": "山口 樹",
+     "unit": "U23",
+     "title": "担当"
+    },
+    {
+     "no": "E035",
+     "name": "松本 澪",
+     "unit": "U24",
+     "title": "課長"
+    },
+    {
+     "no": "E036",
+     "name": "井上 芽依",
+     "unit": "U24",
+     "title": "主任"
+    },
+    {
+     "no": "E037",
+     "name": "木村 颯",
+     "unit": "U24",
+     "title": "担当"
+    },
+    {
+     "no": "E038",
+     "name": "林 湊",
+     "unit": "U31",
+     "title": "課長"
+    },
+    {
+     "no": "E039",
+     "name": "斎藤 咲良",
+     "unit": "U31",
+     "title": "主任"
+    },
+    {
+     "no": "E040",
+     "name": "清水 凛",
+     "unit": "U31",
+     "title": "担当"
+    },
+    {
+     "no": "E041",
+     "name": "佐藤 咲良",
+     "unit": "U31",
+     "title": "担当"
+    },
+    {
+     "no": "E042",
+     "name": "鈴木 凛",
+     "unit": "U31",
+     "title": "担当"
+    },
+    {
+     "no": "E043",
+     "name": "高橋 大和",
+     "unit": "U31",
+     "title": "担当"
+    },
+    {
+     "no": "E044",
+     "name": "田中 陽向",
+     "unit": "U32",
+     "title": "課長"
+    },
+    {
+     "no": "E045",
+     "name": "伊藤 莉子",
+     "unit": "U32",
+     "title": "主任"
+    },
+    {
+     "no": "E046",
+     "name": "渡辺 結衣",
+     "unit": "U32",
+     "title": "担当"
+    },
+    {
+     "no": "E047",
+     "name": "山本 悠真",
+     "unit": "U32",
+     "title": "担当"
+    },
+    {
+     "no": "E048",
+     "name": "中村 蓮",
+     "unit": "U41",
+     "title": "課長"
+    },
+    {
+     "no": "E049",
+     "name": "小林 紬",
+     "unit": "U41",
+     "title": "主任"
+    },
+    {
+     "no": "E050",
+     "name": "加藤 葵",
+     "unit": "U41",
+     "title": "担当"
+    },
+    {
+     "no": "E051",
+     "name": "吉田 樹",
+     "unit": "U41",
+     "title": "担当"
+    },
+    {
+     "no": "E052",
+     "name": "山田 澪",
+     "unit": "U42",
+     "title": "課長"
+    },
+    {
+     "no": "E053",
+     "name": "佐々木 芽依",
+     "unit": "U42",
+     "title": "主任"
+    },
+    {
+     "no": "E054",
+     "name": "山口 颯",
+     "unit": "U42",
+     "title": "担当"
+    },
+    {
+     "no": "E055",
+     "name": "松本 湊",
+     "unit": "U43",
+     "title": "課長"
+    },
+    {
+     "no": "E056",
+     "name": "井上 咲良",
+     "unit": "U43",
+     "title": "主任"
+    },
+    {
+     "no": "E057",
+     "name": "木村 凛",
+     "unit": "U43",
+     "title": "担当"
+    },
+    {
+     "no": "E058",
+     "name": "林 大和",
+     "unit": "U44",
+     "title": "課長"
+    },
+    {
+     "no": "E059",
+     "name": "斎藤 陽向",
+     "unit": "U44",
+     "title": "主任"
+    },
+    {
+     "no": "E060",
+     "name": "清水 莉子",
+     "unit": "U44",
+     "title": "担当"
+    }
+   ]
+  },
+  {
+   "id": "soshiki",
+   "label": "組織マスタ",
+   "note": "部署と上位部署",
+   "fields": [
+    [
+     "code",
+     "部署コード"
+    ],
+    [
+     "name",
+     "部署名"
+    ],
+    [
+     "parent",
+     "上位部署"
+    ],
+    [
+     "head",
+     "部署長"
+    ]
+   ],
+   "records": [
+    {
+     "code": "U00",
+     "name": "本社",
+     "parent": "",
+     "head": "E001"
+    },
+    {
+     "code": "U10",
+     "name": "営業本部",
+     "parent": "U00",
+     "head": "E002"
+    },
+    {
+     "code": "U11",
+     "name": "営業1課",
+     "parent": "U10",
+     "head": "E006"
+    },
+    {
+     "code": "U12",
+     "name": "営業2課",
+     "parent": "U10",
+     "head": "E012"
+    },
+    {
+     "code": "U13",
+     "name": "営業企画課",
+     "parent": "U10",
+     "head": "E017"
+    },
+    {
+     "code": "U20",
+     "name": "製造本部",
+     "parent": "U00",
+     "head": "E003"
+    },
+    {
+     "code": "U21",
+     "name": "製造課",
+     "parent": "U20",
+     "head": "E020"
+    },
+    {
+     "code": "U22",
+     "name": "生産管理課",
+     "parent": "U20",
+     "head": "E027"
+    },
+    {
+     "code": "U23",
+     "name": "品質保証課",
+     "parent": "U20",
+     "head": "E031"
+    },
+    {
+     "code": "U24",
+     "name": "購買課",
+     "parent": "U20",
+     "head": "E035"
+    },
+    {
+     "code": "U30",
+     "name": "開発本部",
+     "parent": "U00",
+     "head": "E004"
+    },
+    {
+     "code": "U31",
+     "name": "設計課",
+     "parent": "U30",
+     "head": "E038"
+    },
+    {
+     "code": "U32",
+     "name": "試作課",
+     "parent": "U30",
+     "head": "E044"
+    },
+    {
+     "code": "U40",
+     "name": "管理本部",
+     "parent": "U00",
+     "head": "E005"
+    },
+    {
+     "code": "U41",
+     "name": "総務課",
+     "parent": "U40",
+     "head": "E048"
+    },
+    {
+     "code": "U42",
+     "name": "人事課",
+     "parent": "U40",
+     "head": "E052"
+    },
+    {
+     "code": "U43",
+     "name": "経理課",
+     "parent": "U40",
+     "head": "E055"
+    },
+    {
+     "code": "U44",
+     "name": "情報システム課",
+     "parent": "U40",
+     "head": "E058"
+    }
+   ]
+  },
+  {
+   "id": "shinsei",
+   "label": "申請システムの利用者",
+   "note": "ログインIDで管理",
+   "fields": [
+    [
+     "login",
+     "ログインID"
+    ],
+    [
+     "name",
+     "氏名"
+    ],
+    [
+     "email",
+     "メール"
+    ],
+    [
+     "approver",
+     "承認者"
+    ]
+   ],
+   "records": [
+    {
+     "login": "sato01",
+     "name": "佐藤 葵",
+     "email": "sato01@example.com",
+     "approver": ""
+    },
+    {
+     "login": "suzuki01",
+     "name": "鈴木 樹",
+     "email": "suzuki01@example.com",
+     "approver": "sato01"
+    },
+    {
+     "login": "takahashi01",
+     "name": "高橋 澪",
+     "email": "takahashi01@example.com",
+     "approver": "sato01"
+    },
+    {
+     "login": "tanaka01",
+     "name": "田中 芽依",
+     "email": "tanaka01@example.com",
+     "approver": "sato01"
+    },
+    {
+     "login": "ito01",
+     "name": "伊藤 颯",
+     "email": "ito01@example.com",
+     "approver": "sato01"
+    },
+    {
+     "login": "watanabe01",
+     "name": "渡辺 湊",
+     "email": "watanabe01@example.com",
+     "approver": "suzuki01"
+    },
+    {
+     "login": "yamamoto01",
+     "name": "山本 咲良",
+     "email": "yamamoto01@example.com",
+     "approver": "watanabe01"
+    },
+    {
+     "login": "nakamura01",
+     "name": "中村 凛",
+     "email": "nakamura01@example.com",
+     "approver": "watanabe01"
+    },
+    {
+     "login": "kobayashi01",
+     "name": "小林 大和",
+     "email": "kobayashi01@example.com",
+     "approver": "watanabe01"
+    },
+    {
+     "login": "kato01",
+     "name": "加藤 陽向",
+     "email": "kato01@example.com",
+     "approver": "watanabe01"
+    },
+    {
+     "login": "yoshida01",
+     "name": "吉田 莉子",
+     "email": "yoshida01@example.com",
+     "approver": "watanabe01"
+    },
+    {
+     "login": "yamada01",
+     "name": "山田 結衣",
+     "email": "yamada01@example.com",
+     "approver": "suzuki01"
+    },
+    {
+     "login": "sasaki01",
+     "name": "佐々木 悠真",
+     "email": "sasaki01@example.com",
+     "approver": "yamada01"
+    },
+    {
+     "login": "yamaguchi01",
+     "name": "山口 蓮",
+     "email": "yamaguchi01@example.com",
+     "approver": "yamada01"
+    },
+    {
+     "login": "matsumoto01",
+     "name": "松本 紬",
+     "email": "matsumoto01@example.com",
+     "approver": "yamada01"
+    },
+    {
+     "login": "inoue01",
+     "name": "井上 葵",
+     "email": "inoue01@example.com",
+     "approver": "yamada01"
+    },
+    {
+     "login": "kimura01",
+     "name": "木村 樹",
+     "email": "kimura01@example.com",
+     "approver": "suzuki01"
+    },
+    {
+     "login": "hayashi01",
+     "name": "林 澪",
+     "email": "hayashi01@example.com",
+     "approver": "kimura01"
+    },
+    {
+     "login": "saito01",
+     "name": "斎藤 芽依",
+     "email": "saito01@example.com",
+     "approver": "kimura01"
+    },
+    {
+     "login": "shimizu01",
+     "name": "清水 颯",
+     "email": "shimizu01@example.com",
+     "approver": "takahashi01"
+    },
+    {
+     "login": "sato02",
+     "name": "佐藤 芽依",
+     "email": "sato02@example.com",
+     "approver": "shimizu01"
+    },
+    {
+     "login": "suzuki02",
+     "name": "鈴木 颯",
+     "email": "suzuki02@example.com",
+     "approver": "shimizu01"
+    },
+    {
+     "login": "takahashi02",
+     "name": "高橋 湊",
+     "email": "takahashi02@example.com",
+     "approver": "shimizu01"
+    },
+    {
+     "login": "tanaka02",
+     "name": "田中 咲良",
+     "email": "tanaka02@example.com",
+     "approver": "shimizu01"
+    },
+    {
+     "login": "ito02",
+     "name": "伊藤 凛",
+     "email": "ito02@example.com",
+     "approver": "shimizu01"
+    },
+    {
+     "login": "watanabe02",
+     "name": "渡辺 大和",
+     "email": "watanabe02@example.com",
+     "approver": "shimizu01"
+    },
+    {
+     "login": "yamamoto02",
+     "name": "山本 陽向",
+     "email": "yamamoto02@example.com",
+     "approver": "takahashi01"
+    },
+    {
+     "login": "nakamura02",
+     "name": "中村 莉子",
+     "email": "nakamura02@example.com",
+     "approver": "yamamoto02"
+    },
+    {
+     "login": "kobayashi02",
+     "name": "小林 結衣",
+     "email": "kobayashi02@example.com",
+     "approver": "yamamoto02"
+    },
+    {
+     "login": "kato02",
+     "name": "加藤 悠真",
+     "email": "kato02@example.com",
+     "approver": "yamamoto02"
+    },
+    {
+     "login": "yoshida02",
+     "name": "吉田 蓮",
+     "email": "yoshida02@example.com",
+     "approver": "takahashi01"
+    },
+    {
+     "login": "yamada02",
+     "name": "山田 紬",
+     "email": "yamada02@example.com",
+     "approver": "yoshida02"
+    },
+    {
+     "login": "sasaki02",
+     "name": "佐々木 葵",
+     "email": "sasaki02@example.com",
+     "approver": "yoshida02"
+    },
+    {
+     "login": "yamaguchi02",
+     "name": "山口 樹",
+     "email": "yamaguchi02@example.com",
+     "approver": "yoshida02"
+    },
+    {
+     "login": "matsumoto02",
+     "name": "松本 澪",
+     "email": "matsumoto02@example.com",
+     "approver": "takahashi01"
+    },
+    {
+     "login": "inoue02",
+     "name": "井上 芽依",
+     "email": "inoue02@example.com",
+     "approver": "matsumoto02"
+    },
+    {
+     "login": "kimura02",
+     "name": "木村 颯",
+     "email": "kimura02@example.com",
+     "approver": "matsumoto02"
+    },
+    {
+     "login": "hayashi02",
+     "name": "林 湊",
+     "email": "hayashi02@example.com",
+     "approver": "tanaka01"
+    },
+    {
+     "login": "saito02",
+     "name": "斎藤 咲良",
+     "email": "saito02@example.com",
+     "approver": "hayashi02"
+    },
+    {
+     "login": "shimizu02",
+     "name": "清水 凛",
+     "email": "shimizu02@example.com",
+     "approver": "hayashi02"
+    },
+    {
+     "login": "sato03",
+     "name": "佐藤 咲良",
+     "email": "sato03@example.com",
+     "approver": "hayashi02"
+    },
+    {
+     "login": "suzuki03",
+     "name": "鈴木 凛",
+     "email": "suzuki03@example.com",
+     "approver": "hayashi02"
+    },
+    {
+     "login": "takahashi03",
+     "name": "高橋 大和",
+     "email": "takahashi03@example.com",
+     "approver": "hayashi02"
+    },
+    {
+     "login": "tanaka03",
+     "name": "田中 陽向",
+     "email": "tanaka03@example.com",
+     "approver": "tanaka01"
+    },
+    {
+     "login": "ito03",
+     "name": "伊藤 莉子",
+     "email": "ito03@example.com",
+     "approver": "tanaka03"
+    },
+    {
+     "login": "watanabe03",
+     "name": "渡辺 結衣",
+     "email": "watanabe03@example.com",
+     "approver": "tanaka03"
+    },
+    {
+     "login": "yamamoto03",
+     "name": "山本 悠真",
+     "email": "yamamoto03@example.com",
+     "approver": "tanaka03"
+    },
+    {
+     "login": "nakamura03",
+     "name": "中村 蓮",
+     "email": "nakamura03@example.com",
+     "approver": "ito01"
+    },
+    {
+     "login": "kobayashi03",
+     "name": "小林 紬",
+     "email": "kobayashi03@example.com",
+     "approver": "nakamura03"
+    },
+    {
+     "login": "kato03",
+     "name": "加藤 葵",
+     "email": "kato03@example.com",
+     "approver": "nakamura03"
+    },
+    {
+     "login": "yoshida03",
+     "name": "吉田 樹",
+     "email": "yoshida03@example.com",
+     "approver": "nakamura03"
+    },
+    {
+     "login": "yamada03",
+     "name": "山田 澪",
+     "email": "yamada03@example.com",
+     "approver": "ito01"
+    },
+    {
+     "login": "sasaki03",
+     "name": "佐々木 芽依",
+     "email": "sasaki03@example.com",
+     "approver": "yamada03"
+    },
+    {
+     "login": "yamaguchi03",
+     "name": "山口 颯",
+     "email": "yamaguchi03@example.com",
+     "approver": "yamada03"
+    },
+    {
+     "login": "matsumoto03",
+     "name": "松本 湊",
+     "email": "matsumoto03@example.com",
+     "approver": "ito01"
+    },
+    {
+     "login": "inoue03",
+     "name": "井上 咲良",
+     "email": "inoue03@example.com",
+     "approver": "matsumoto03"
+    },
+    {
+     "login": "kimura03",
+     "name": "木村 凛",
+     "email": "kimura03@example.com",
+     "approver": "matsumoto03"
+    },
+    {
+     "login": "hayashi03",
+     "name": "林 大和",
+     "email": "hayashi03@example.com",
+     "approver": "ito01"
+    },
+    {
+     "login": "saito03",
+     "name": "斎藤 陽向",
+     "email": "saito03@example.com",
+     "approver": "hayashi03"
+    },
+    {
+     "login": "shimizu03",
+     "name": "清水 莉子",
+     "email": "shimizu03@example.com",
+     "approver": "hayashi03"
+    }
+   ]
+  },
+  {
+   "id": "idmap",
+   "label": "番号の対応表",
+   "note": "ログインIDと社員番号",
+   "fields": [
+    [
+     "login",
+     "ログインID"
+    ],
+    [
+     "no",
+     "社員番号"
+    ]
+   ],
+   "records": [
+    {
+     "login": "sato01",
+     "no": "E001"
+    },
+    {
+     "login": "suzuki01",
+     "no": "E002"
+    },
+    {
+     "login": "takahashi01",
+     "no": "E003"
+    },
+    {
+     "login": "tanaka01",
+     "no": "E004"
+    },
+    {
+     "login": "ito01",
+     "no": "E005"
+    },
+    {
+     "login": "watanabe01",
+     "no": "E006"
+    },
+    {
+     "login": "yamamoto01",
+     "no": "E007"
+    },
+    {
+     "login": "nakamura01",
+     "no": "E008"
+    },
+    {
+     "login": "kobayashi01",
+     "no": "E009"
+    },
+    {
+     "login": "kato01",
+     "no": "E010"
+    },
+    {
+     "login": "yoshida01",
+     "no": "E011"
+    },
+    {
+     "login": "yamada01",
+     "no": "E012"
+    },
+    {
+     "login": "sasaki01",
+     "no": "E013"
+    },
+    {
+     "login": "yamaguchi01",
+     "no": "E014"
+    },
+    {
+     "login": "matsumoto01",
+     "no": "E015"
+    },
+    {
+     "login": "inoue01",
+     "no": "E016"
+    },
+    {
+     "login": "kimura01",
+     "no": "E017"
+    },
+    {
+     "login": "hayashi01",
+     "no": "E018"
+    },
+    {
+     "login": "saito01",
+     "no": "E019"
+    },
+    {
+     "login": "shimizu01",
+     "no": "E020"
+    },
+    {
+     "login": "sato02",
+     "no": "E021"
+    },
+    {
+     "login": "suzuki02",
+     "no": "E022"
+    },
+    {
+     "login": "takahashi02",
+     "no": "E023"
+    },
+    {
+     "login": "ito02",
+     "no": "E025"
+    },
+    {
+     "login": "watanabe02",
+     "no": "E026"
+    },
+    {
+     "login": "yamamoto02",
+     "no": "E027"
+    },
+    {
+     "login": "nakamura02",
+     "no": "E028"
+    },
+    {
+     "login": "kobayashi02",
+     "no": "E029"
+    },
+    {
+     "login": "kato02",
+     "no": "E030"
+    },
+    {
+     "login": "yoshida02",
+     "no": "E031"
+    },
+    {
+     "login": "yamada02",
+     "no": "E032"
+    },
+    {
+     "login": "sasaki02",
+     "no": "E033"
+    },
+    {
+     "login": "yamaguchi02",
+     "no": "E034"
+    },
+    {
+     "login": "matsumoto02",
+     "no": "E035"
+    },
+    {
+     "login": "inoue02",
+     "no": "E036"
+    },
+    {
+     "login": "kimura02",
+     "no": "E037"
+    },
+    {
+     "login": "hayashi02",
+     "no": "E038"
+    },
+    {
+     "login": "saito02",
+     "no": "E039"
+    },
+    {
+     "login": "shimizu02",
+     "no": "E040"
+    },
+    {
+     "login": "sato03",
+     "no": "E041"
+    },
+    {
+     "login": "takahashi03",
+     "no": "E043"
+    },
+    {
+     "login": "tanaka03",
+     "no": "E044"
+    },
+    {
+     "login": "ito03",
+     "no": "E045"
+    },
+    {
+     "login": "watanabe03",
+     "no": "E046"
+    },
+    {
+     "login": "yamamoto03",
+     "no": "E047"
+    },
+    {
+     "login": "nakamura03",
+     "no": "E048"
+    },
+    {
+     "login": "kobayashi03",
+     "no": "E049"
+    },
+    {
+     "login": "kato03",
+     "no": "E050"
+    },
+    {
+     "login": "yoshida03",
+     "no": "E051"
+    },
+    {
+     "login": "yamada03",
+     "no": "E052"
+    },
+    {
+     "login": "sasaki03",
+     "no": "E053"
+    },
+    {
+     "login": "yamaguchi03",
+     "no": "E054"
+    },
+    {
+     "login": "matsumoto03",
+     "no": "E055"
+    },
+    {
+     "login": "inoue03",
+     "no": "E056"
+    },
+    {
+     "login": "kimura03",
+     "no": "E057"
+    },
+    {
+     "login": "hayashi03",
+     "no": "E058"
+    },
+    {
+     "login": "saito03",
+     "no": "E059"
+    },
+    {
+     "login": "shimizu03",
+     "no": "E060"
+    }
+   ]
+  },
+  {
+   "id": "kaigishitsu",
+   "label": "会議室台帳",
+   "note": "",
+   "fields": [
+    [
+     "id",
+     "部屋ID"
+    ],
+    [
+     "name",
+     "名称"
+    ],
+    [
+     "floor",
+     "階"
+    ],
+    [
+     "capacity",
+     "定員"
+    ],
+    [
+     "unit",
+     "管理部署"
+    ]
+   ],
+   "records": [
+    {
+     "id": "R201",
+     "name": "会議室 2A",
+     "floor": 2,
+     "capacity": 8,
+     "unit": "U41"
+    },
+    {
+     "id": "R202",
+     "name": "会議室 2B",
+     "floor": 2,
+     "capacity": 12,
+     "unit": "U41"
+    },
+    {
+     "id": "R203",
+     "name": "応接室",
+     "floor": 2,
+     "capacity": 6,
+     "unit": "U41"
+    },
+    {
+     "id": "R301",
+     "name": "会議室 3A",
+     "floor": 3,
+     "capacity": 10,
+     "unit": "U41"
+    },
+    {
+     "id": "R302",
+     "name": "会議室 3B",
+     "floor": 3,
+     "capacity": 6,
+     "unit": "U41"
+    },
+    {
+     "id": "R303",
+     "name": "大会議室",
+     "floor": 3,
+     "capacity": 30,
+     "unit": "U41"
+    },
+    {
+     "id": "R304",
+     "name": "デザインレビュー室",
+     "floor": 3,
+     "capacity": 8,
+     "unit": "U31"
+    },
+    {
+     "id": "R101",
+     "name": "製造棟ミーティング室",
+     "floor": 1,
+     "capacity": 10,
+     "unit": "U21"
+    },
+    {
+     "id": "R102",
+     "name": "試作検討室",
+     "floor": 1,
+     "capacity": 6,
+     "unit": "U32"
+    },
+    {
+     "id": "R103",
+     "name": "検査立会室",
+     "floor": 1,
+     "capacity": 4,
+     "unit": "U23"
+    }
+   ]
+  },
+  {
+   "id": "setsubi",
+   "label": "設備台帳",
+   "note": "",
+   "fields": [
+    [
+     "id",
+     "設備ID"
+    ],
+    [
+     "name",
+     "名称"
+    ],
+    [
+     "room",
+     "設置場所"
+    ],
+    [
+     "keeper",
+     "管理担当"
+    ]
+   ],
+   "records": [
+    {
+     "id": "Q01",
+     "name": "大型モニター",
+     "room": "R201",
+     "keeper": "E058"
+    },
+    {
+     "id": "Q02",
+     "name": "テレビ会議装置",
+     "room": "R202",
+     "keeper": "E058"
+    },
+    {
+     "id": "Q03",
+     "name": "書画カメラ",
+     "room": "R202",
+     "keeper": "E048"
+    },
+    {
+     "id": "Q04",
+     "name": "電子黒板",
+     "room": "R203",
+     "keeper": "E058"
+    },
+    {
+     "id": "Q05",
+     "name": "大型モニター",
+     "room": "R301",
+     "keeper": "E060"
+    },
+    {
+     "id": "Q06",
+     "name": "電子黒板",
+     "room": "R301",
+     "keeper": "E060"
+    },
+    {
+     "id": "Q07",
+     "name": "電子黒板",
+     "room": "R302",
+     "keeper": "E060"
+    },
+    {
+     "id": "Q08",
+     "name": "プロジェクター",
+     "room": "R303",
+     "keeper": "E051"
+    },
+    {
+     "id": "Q09",
+     "name": "大型モニター",
+     "room": "R303",
+     "keeper": "E060"
+    },
+    {
+     "id": "Q10",
+     "name": "書画カメラ",
+     "room": "R304",
+     "keeper": "E051"
+    },
+    {
+     "id": "Q11",
+     "name": "プロジェクター",
+     "room": "R101",
+     "keeper": "E050"
+    },
+    {
+     "id": "Q12",
+     "name": "大型モニター",
+     "room": "R101",
+     "keeper": "E060"
+    },
+    {
+     "id": "Q13",
+     "name": "プロジェクター",
+     "room": "R102",
+     "keeper": "E049"
+    }
+   ]
+  },
+  {
+   "id": "teirei",
+   "label": "定例予約",
+   "note": "毎週の予約",
+   "fields": [
+    [
+     "id",
+     "予約ID"
+    ],
+    [
+     "name",
+     "名称"
+    ],
+    [
+     "room",
+     "部屋"
+    ],
+    [
+     "day",
+     "曜日"
+    ],
+    [
+     "hour",
+     "開始時"
+    ],
+    [
+     "by",
+     "主催"
+    ]
+   ],
+   "records": [
+    {
+     "id": "B001",
+     "name": "営業本部 週次定例",
+     "room": "R301",
+     "day": "火",
+     "hour": 10,
+     "by": "U10"
+    },
+    {
+     "id": "B002",
+     "name": "全社朝会",
+     "room": "R303",
+     "day": "月",
+     "hour": 9,
+     "by": "U00"
+    },
+    {
+     "id": "B003",
+     "name": "検査用ライト 設計レビュー",
+     "room": "R304",
+     "day": "木",
+     "hour": 14,
+     "by": "J03"
+    },
+    {
+     "id": "B004",
+     "name": "製造本部 生産会議",
+     "room": "R101",
+     "day": "水",
+     "hour": 13,
+     "by": "U20"
+    },
+    {
+     "id": "B005",
+     "name": "製造課 進捗確認",
+     "room": "R303",
+     "day": "水",
+     "hour": 16,
+     "by": "U21"
+    },
+    {
+     "id": "B006",
+     "name": "梱包仕様の見直し 進捗会議",
+     "room": "R203",
+     "day": "木",
+     "hour": 13,
+     "by": "J07"
+    },
+    {
+     "id": "B007",
+     "name": "開発本部 定例",
+     "room": "R301",
+     "day": "木",
+     "hour": 16,
+     "by": "U30"
+    },
+    {
+     "id": "B008",
+     "name": "営業企画課 週次ミーティング",
+     "room": "R101",
+     "day": "火",
+     "hour": 13,
+     "by": "U13"
+    },
+    {
+     "id": "B009",
+     "name": "開発本部 週次ミーティング",
+     "room": "R304",
+     "day": "金",
+     "hour": 15,
+     "by": "U30"
+    },
+    {
+     "id": "B010",
+     "name": "バーライト120 原価低減 定例",
+     "room": "R303",
+     "day": "金",
+     "hour": 10,
+     "by": "J02"
+    },
+    {
+     "id": "B011",
+     "name": "営業2課 週次ミーティング",
+     "room": "R304",
+     "day": "金",
+     "hour": 16,
+     "by": "U12"
+    },
+    {
+     "id": "B012",
+     "name": "製造本部 定例",
+     "room": "R203",
+     "day": "木",
+     "hour": 15,
+     "by": "U20"
+    },
+    {
+     "id": "B013",
+     "name": "総務課 週次ミーティング",
+     "room": "R304",
+     "day": "月",
+     "hour": 11,
+     "by": "U41"
+    },
+    {
+     "id": "B014",
+     "name": "営業企画課 進捗確認",
+     "room": "R101",
+     "day": "月",
+     "hour": 14,
+     "by": "U13"
+    },
+    {
+     "id": "B015",
+     "name": "営業企画課 定例",
+     "room": "R302",
+     "day": "月",
+     "hour": 16,
+     "by": "U13"
+    },
+    {
+     "id": "B016",
+     "name": "製造本部 定例",
+     "room": "R304",
+     "day": "水",
+     "hour": 11,
+     "by": "U20"
+    },
+    {
+     "id": "B017",
+     "name": "試作課 週次ミーティング",
+     "room": "R303",
+     "day": "火",
+     "hour": 9,
+     "by": "U32"
+    },
+    {
+     "id": "B018",
+     "name": "バーライト120 原価低減 定例",
+     "room": "R301",
+     "day": "火",
+     "hour": 13,
+     "by": "J02"
+    },
+    {
+     "id": "B019",
+     "name": "調光デスクライト 量産立ち上げ 進捗会議",
+     "room": "R102",
+     "day": "木",
+     "hour": 15,
+     "by": "J01"
+    },
+    {
+     "id": "B020",
+     "name": "営業企画課 週次ミーティング",
+     "room": "R101",
+     "day": "月",
+     "hour": 16,
+     "by": "U13"
+    },
+    {
+     "id": "B021",
+     "name": "製造本部 週次ミーティング",
+     "room": "R203",
+     "day": "金",
+     "hour": 15,
+     "by": "U20"
+    },
+    {
+     "id": "B022",
+     "name": "梱包仕様の見直し 定例",
+     "room": "R301",
+     "day": "木",
+     "hour": 14,
+     "by": "J07"
+    },
+    {
+     "id": "B023",
+     "name": "調光デスクライト 量産立ち上げ 進捗会議",
+     "room": "R303",
+     "day": "水",
+     "hour": 11,
+     "by": "J01"
+    },
+    {
+     "id": "B024",
+     "name": "製造本部 進捗確認",
+     "room": "R302",
+     "day": "木",
+     "hour": 15,
+     "by": "U20"
+    },
+    {
+     "id": "B025",
+     "name": "総務課 進捗確認",
+     "room": "R202",
+     "day": "月",
+     "hour": 10,
+     "by": "U41"
+    },
+    {
+     "id": "B026",
+     "name": "バーライト120 原価低減 進捗会議",
+     "room": "R102",
+     "day": "火",
+     "hour": 16,
+     "by": "J02"
+    },
+    {
+     "id": "B027",
+     "name": "仕入先の二社購買化 進捗会議",
+     "room": "R103",
+     "day": "水",
+     "hour": 11,
+     "by": "J06"
+    },
+    {
+     "id": "B028",
+     "name": "営業本部 定例",
+     "room": "R304",
+     "day": "木",
+     "hour": 9,
+     "by": "U10"
+    },
+    {
+     "id": "B029",
+     "name": "試作設備の更新 進捗会議",
+     "room": "R202",
+     "day": "金",
+     "hour": 15,
+     "by": "J09"
+    },
+    {
+     "id": "B030",
+     "name": "製造本部 週次ミーティング",
+     "room": "R301",
+     "day": "金",
+     "hour": 16,
+     "by": "U20"
+    },
+    {
+     "id": "B031",
+     "name": "生産管理課 進捗確認",
+     "room": "R101",
+     "day": "水",
+     "hour": 15,
+     "by": "U22"
+    },
+    {
+     "id": "B032",
+     "name": "展示会出展 春 進捗会議",
+     "room": "R202",
+     "day": "水",
+     "hour": 11,
+     "by": "J08"
+    },
+    {
+     "id": "B033",
+     "name": "生産管理課 週次ミーティング",
+     "room": "R302",
+     "day": "金",
+     "hour": 11,
+     "by": "U22"
+    },
+    {
+     "id": "B034",
+     "name": "展示会出展 春 進捗会議",
+     "room": "R102",
+     "day": "月",
+     "hour": 11,
+     "by": "J08"
+    },
+    {
+     "id": "B035",
+     "name": "試作設備の更新 進捗会議",
+     "room": "R203",
+     "day": "金",
+     "hour": 11,
+     "by": "J09"
+    },
+    {
+     "id": "B036",
+     "name": "設計課 週次ミーティング",
+     "room": "R301",
+     "day": "木",
+     "hour": 11,
+     "by": "U31"
+    },
+    {
+     "id": "B037",
+     "name": "情報システム課 進捗確認",
+     "room": "R301",
+     "day": "火",
+     "hour": 11,
+     "by": "U44"
+    },
+    {
+     "id": "B038",
+     "name": "営業企画課 進捗確認",
+     "room": "R301",
+     "day": "月",
+     "hour": 15,
+     "by": "U13"
+    },
+    {
+     "id": "B039",
+     "name": "梱包仕様の見直し 定例",
+     "room": "R102",
+     "day": "火",
+     "hour": 9,
+     "by": "J07"
+    },
+    {
+     "id": "B040",
+     "name": "人事課 定例",
+     "room": "R203",
+     "day": "月",
+     "hour": 10,
+     "by": "U42"
+    },
+    {
+     "id": "B041",
+     "name": "製造課 週次ミーティング",
+     "room": "R202",
+     "day": "金",
+     "hour": 13,
+     "by": "U21"
+    },
+    {
+     "id": "B042",
+     "name": "検査用ライト 新規開発 定例",
+     "room": "R302",
+     "day": "金",
+     "hour": 15,
+     "by": "J03"
+    },
+    {
+     "id": "B043",
+     "name": "営業2課 週次ミーティング",
+     "room": "R303",
+     "day": "木",
+     "hour": 15,
+     "by": "U12"
+    },
+    {
+     "id": "B044",
+     "name": "生産管理課 進捗確認",
+     "room": "R101",
+     "day": "金",
+     "hour": 15,
+     "by": "U22"
+    }
+   ]
+  },
+  {
+   "id": "anken",
+   "label": "案件管理",
+   "note": "メンバーはログインID",
+   "fields": [
+    [
+     "id",
+     "案件ID"
+    ],
+    [
+     "name",
+     "案件名"
+    ],
+    [
+     "unit",
+     "主管部署"
+    ],
+    [
+     "members",
+     "メンバー"
+    ]
+   ],
+   "records": [
+    {
+     "id": "J01",
+     "name": "調光デスクライト 量産立ち上げ",
+     "unit": "U31",
+     "members": [
+      "hayashi02",
+      "yamada02",
+      "sasaki03",
+      "kato03",
+      "ito01",
+      "watanabe03",
+      "suzuki03"
+     ]
+    },
+    {
+     "id": "J02",
+     "name": "バーライト120 原価低減",
+     "unit": "U22",
+     "members": [
+      "yamamoto02",
+      "hayashi02",
+      "yamada01",
+      "takahashi03",
+      "yamada03",
+      "watanabe02",
+      "sasaki02"
+     ]
+    },
+    {
+     "id": "J03",
+     "name": "検査用ライト 新規開発",
+     "unit": "U31",
+     "members": [
+      "hayashi02",
+      "sato02",
+      "yamada02",
+      "ito01",
+      "tanaka01",
+      "tanaka02",
+      "shimizu01"
+     ]
+    },
+    {
+     "id": "J04",
+     "name": "販売店向けカタログ改訂",
+     "unit": "U13",
+     "members": [
+      "kimura01",
+      "tanaka01",
+      "kobayashi02",
+      "kimura02"
+     ]
+    },
+    {
+     "id": "J05",
+     "name": "基幹システム入れ替え",
+     "unit": "U44",
+     "members": [
+      "hayashi03",
+      "inoue02",
+      "hayashi02",
+      "ito03",
+      "shimizu01",
+      "yamamoto02"
+     ]
+    },
+    {
+     "id": "J06",
+     "name": "仕入先の二社購買化",
+     "unit": "U24",
+     "members": [
+      "matsumoto02",
+      "tanaka01",
+      "takahashi01",
+      "yoshida03",
+      "yamaguchi03",
+      "saito01",
+      "ito03",
+      "yamada02"
+     ]
+    },
+    {
+     "id": "J07",
+     "name": "梱包仕様の見直し",
+     "unit": "U23",
+     "members": [
+      "yoshida02",
+      "hayashi01",
+      "suzuki02",
+      "shimizu01",
+      "kato02"
+     ]
+    },
+    {
+     "id": "J08",
+     "name": "展示会出展 春",
+     "unit": "U11",
+     "members": [
+      "watanabe01",
+      "kato03",
+      "nakamura01",
+      "takahashi01",
+      "takahashi03"
+     ]
+    },
+    {
+     "id": "J09",
+     "name": "試作設備の更新",
+     "unit": "U32",
+     "members": [
+      "tanaka03",
+      "yoshida01",
+      "takahashi03",
+      "tanaka01",
+      "matsumoto03",
+      "shimizu03",
+      "inoue03"
+     ]
+    },
+    {
+     "id": "J10",
+     "name": "就業規則の改定",
+     "unit": "U42",
+     "members": [
+      "yamada03",
+      "shimizu02",
+      "watanabe01",
+      "kato03",
+      "nakamura02",
+      "matsumoto03",
+      "tanaka03",
+      "yamamoto03"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hinmoku",
+   "label": "品目マスタ",
+   "note": "商品・中間品・購入部品",
+   "fields": [
+    [
+     "code",
+     "品番"
+    ],
+    [
+     "name",
+     "品名"
+    ],
+    [
+     "kind",
+     "区分"
+    ],
+    [
+     "supplier",
+     "仕入先"
+    ],
+    [
+     "stock",
+     "在庫"
+    ],
+    [
+     "status",
+     "状態"
+    ]
+   ],
+   "records": [
+    {
+     "code": "P-101",
+     "name": "デスクライト スタンダード",
+     "kind": "商品",
+     "supplier": "",
+     "stock": 1,
+     "status": "現行"
+    },
+    {
+     "code": "P-102",
+     "name": "デスクライト クランプ",
+     "kind": "商品",
+     "supplier": "",
+     "stock": 2,
+     "status": "現行"
+    },
+    {
+     "code": "P-103",
+     "name": "フロアライト",
+     "kind": "商品",
+     "supplier": "",
+     "stock": 4,
+     "status": "現行"
+    },
+    {
+     "code": "P-104",
+     "name": "作業灯 ダブル",
+     "kind": "商品",
+     "supplier": "",
+     "stock": 0,
+     "status": "現行"
+    },
+    {
+     "code": "P-105",
+     "name": "バーライト 60cm",
+     "kind": "商品",
+     "supplier": "",
+     "stock": 2,
+     "status": "現行"
+    },
+    {
+     "code": "P-106",
+     "name": "バーライト 120cm",
+     "kind": "商品",
+     "supplier": "",
+     "stock": 6,
+     "status": "現行"
+    },
+    {
+     "code": "P-107",
+     "name": "検査用ライト",
+     "kind": "商品",
+     "supplier": "",
+     "stock": 0,
+     "status": "現行"
+    },
+    {
+     "code": "P-108",
+     "name": "デスクライト 調光",
+     "kind": "商品",
+     "supplier": "",
+     "stock": 1,
+     "status": "現行"
+    },
+    {
+     "code": "A-10",
+     "name": "灯具ユニットS",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 12,
+     "status": "現行"
+    },
+    {
+     "code": "A-11",
+     "name": "灯具ユニットL",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 20,
+     "status": "現行"
+    },
+    {
+     "code": "A-12",
+     "name": "バー灯具60",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 15,
+     "status": "現行"
+    },
+    {
+     "code": "A-60",
+     "name": "LED基板組立S",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 4,
+     "status": "現行"
+    },
+    {
+     "code": "A-61",
+     "name": "LED基板組立L",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 8,
+     "status": "現行"
+    },
+    {
+     "code": "A-20",
+     "name": "アーム組立",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 8,
+     "status": "現行"
+    },
+    {
+     "code": "A-21",
+     "name": "ポール組立",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 10,
+     "status": "現行"
+    },
+    {
+     "code": "A-22",
+     "name": "ダブルアーム組立",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 8,
+     "status": "現行"
+    },
+    {
+     "code": "A-30",
+     "name": "台座組立",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 4,
+     "status": "現行"
+    },
+    {
+     "code": "A-31",
+     "name": "クランプ組立",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 18,
+     "status": "現行"
+    },
+    {
+     "code": "A-32",
+     "name": "台座組立L",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 20,
+     "status": "現行"
+    },
+    {
+     "code": "A-40",
+     "name": "電源ユニット",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 18,
+     "status": "現行"
+    },
+    {
+     "code": "A-41",
+     "name": "電源ユニットL",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 15,
+     "status": "現行"
+    },
+    {
+     "code": "A-42",
+     "name": "調光電源ユニット",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 3,
+     "status": "現行"
+    },
+    {
+     "code": "A-50",
+     "name": "連結ユニット",
+     "kind": "中間品",
+     "supplier": "",
+     "stock": 2,
+     "status": "現行"
+    },
+    {
+     "code": "C-100",
+     "name": "レンズS",
+     "kind": "購入部品",
+     "supplier": "S07",
+     "stock": 104,
+     "status": "現行"
+    },
+    {
+     "code": "C-101",
+     "name": "レンズL",
+     "kind": "購入部品",
+     "supplier": "S07",
+     "stock": 146,
+     "status": "現行"
+    },
+    {
+     "code": "C-102",
+     "name": "拡散カバー60",
+     "kind": "購入部品",
+     "supplier": "S07",
+     "stock": 89,
+     "status": "現行"
+    },
+    {
+     "code": "C-110",
+     "name": "灯具ケースS",
+     "kind": "購入部品",
+     "supplier": "S03",
+     "stock": 88,
+     "status": "現行"
+    },
+    {
+     "code": "C-111",
+     "name": "灯具ケースL",
+     "kind": "購入部品",
+     "supplier": "S03",
+     "stock": 13,
+     "status": "現行"
+    },
+    {
+     "code": "C-112",
+     "name": "アルミバー60",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 121,
+     "status": "現行"
+    },
+    {
+     "code": "C-200",
+     "name": "ねじ M3",
+     "kind": "購入部品",
+     "supplier": "S02",
+     "stock": 809,
+     "status": "現行"
+    },
+    {
+     "code": "C-201",
+     "name": "ねじ M4",
+     "kind": "購入部品",
+     "supplier": "S02",
+     "stock": 173,
+     "status": "現行"
+    },
+    {
+     "code": "C-300",
+     "name": "LEDモジュール",
+     "kind": "購入部品",
+     "supplier": "S01",
+     "stock": 577,
+     "status": "現行"
+    },
+    {
+     "code": "C-310",
+     "name": "基板S",
+     "kind": "購入部品",
+     "supplier": "S01",
+     "stock": 50,
+     "status": "現行"
+    },
+    {
+     "code": "C-311",
+     "name": "基板L",
+     "kind": "購入部品",
+     "supplier": "S01",
+     "stock": 128,
+     "status": "現行"
+    },
+    {
+     "code": "C-320",
+     "name": "コネクタ 2P",
+     "kind": "購入部品",
+     "supplier": "S01",
+     "stock": 581,
+     "status": "現行"
+    },
+    {
+     "code": "C-400",
+     "name": "アームパイプ",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 85,
+     "status": "現行"
+    },
+    {
+     "code": "C-401",
+     "name": "ポールパイプ",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 137,
+     "status": "現行"
+    },
+    {
+     "code": "C-410",
+     "name": "関節ジョイント",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 155,
+     "status": "現行"
+    },
+    {
+     "code": "C-411",
+     "name": "ポール継手",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 48,
+     "status": "現行"
+    },
+    {
+     "code": "C-412",
+     "name": "分岐ブラケット",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 94,
+     "status": "現行"
+    },
+    {
+     "code": "C-420",
+     "name": "ばね",
+     "kind": "購入部品",
+     "supplier": "S08",
+     "stock": 100,
+     "status": "現行"
+    },
+    {
+     "code": "C-500",
+     "name": "台座プレート",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 112,
+     "status": "現行"
+    },
+    {
+     "code": "C-501",
+     "name": "クランプ本体",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 16,
+     "status": "現行"
+    },
+    {
+     "code": "C-502",
+     "name": "台座プレートL",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 143,
+     "status": "現行"
+    },
+    {
+     "code": "C-510",
+     "name": "おもり",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 19,
+     "status": "現行"
+    },
+    {
+     "code": "C-511",
+     "name": "締付ノブ",
+     "kind": "購入部品",
+     "supplier": "S03",
+     "stock": 38,
+     "status": "現行"
+    },
+    {
+     "code": "C-520",
+     "name": "ゴム足",
+     "kind": "購入部品",
+     "supplier": "S03",
+     "stock": 667,
+     "status": "現行"
+    },
+    {
+     "code": "C-521",
+     "name": "保護パッド",
+     "kind": "購入部品",
+     "supplier": "S03",
+     "stock": 52,
+     "status": "現行"
+    },
+    {
+     "code": "C-600",
+     "name": "ACアダプタ 12V",
+     "kind": "購入部品",
+     "supplier": "S05",
+     "stock": 84,
+     "status": "現行"
+    },
+    {
+     "code": "C-601",
+     "name": "ACアダプタ 24V",
+     "kind": "購入部品",
+     "supplier": "S05",
+     "stock": 149,
+     "status": "現行"
+    },
+    {
+     "code": "C-610",
+     "name": "電源ケーブル",
+     "kind": "購入部品",
+     "supplier": "S05",
+     "stock": 24,
+     "status": "現行"
+    },
+    {
+     "code": "C-620",
+     "name": "スイッチ",
+     "kind": "購入部品",
+     "supplier": "S05",
+     "stock": 101,
+     "status": "現行"
+    },
+    {
+     "code": "C-630",
+     "name": "調光基板",
+     "kind": "購入部品",
+     "supplier": "S01",
+     "stock": 92,
+     "status": "現行"
+    },
+    {
+     "code": "C-640",
+     "name": "調光つまみ",
+     "kind": "購入部品",
+     "supplier": "S03",
+     "stock": 140,
+     "status": "廃番"
+    },
+    {
+     "code": "C-650",
+     "name": "連結ケーブル",
+     "kind": "購入部品",
+     "supplier": "S05",
+     "stock": 30,
+     "status": "現行"
+    },
+    {
+     "code": "C-900",
+     "name": "梱包箱S",
+     "kind": "購入部品",
+     "supplier": "S06",
+     "stock": 120,
+     "status": "現行"
+    },
+    {
+     "code": "C-901",
+     "name": "梱包箱L",
+     "kind": "購入部品",
+     "supplier": "S06",
+     "stock": 61,
+     "status": "現行"
+    },
+    {
+     "code": "C-902",
+     "name": "取付金具",
+     "kind": "購入部品",
+     "supplier": "S04",
+     "stock": 94,
+     "status": "現行"
+    },
+    {
+     "code": "C-903",
+     "name": "拡散フィルター",
+     "kind": "購入部品",
+     "supplier": "S07",
+     "stock": 120,
+     "status": "現行"
+    }
+   ]
+  },
+  {
+   "id": "buhinhyo",
+   "label": "部品表",
+   "note": "親1個あたりの員数",
+   "fields": [
+    [
+     "parent",
+     "親品番"
+    ],
+    [
+     "child",
+     "子品番"
+    ],
+    [
+     "qty",
+     "員数"
+    ]
+   ],
+   "records": [
+    {
+     "parent": "P-101",
+     "child": "A-10",
+     "qty": 1
+    },
+    {
+     "parent": "P-101",
+     "child": "A-20",
+     "qty": 1
+    },
+    {
+     "parent": "P-101",
+     "child": "A-30",
+     "qty": 1
+    },
+    {
+     "parent": "P-101",
+     "child": "A-40",
+     "qty": 1
+    },
+    {
+     "parent": "P-101",
+     "child": "C-900",
+     "qty": 1
+    },
+    {
+     "parent": "P-102",
+     "child": "A-10",
+     "qty": 1
+    },
+    {
+     "parent": "P-102",
+     "child": "A-20",
+     "qty": 1
+    },
+    {
+     "parent": "P-102",
+     "child": "A-31",
+     "qty": 1
+    },
+    {
+     "parent": "P-102",
+     "child": "A-40",
+     "qty": 1
+    },
+    {
+     "parent": "P-102",
+     "child": "C-900",
+     "qty": 1
+    },
+    {
+     "parent": "P-103",
+     "child": "A-11",
+     "qty": 1
+    },
+    {
+     "parent": "P-103",
+     "child": "A-21",
+     "qty": 1
+    },
+    {
+     "parent": "P-103",
+     "child": "A-32",
+     "qty": 1
+    },
+    {
+     "parent": "P-103",
+     "child": "A-41",
+     "qty": 1
+    },
+    {
+     "parent": "P-103",
+     "child": "C-901",
+     "qty": 1
+    },
+    {
+     "parent": "P-104",
+     "child": "A-10",
+     "qty": 2
+    },
+    {
+     "parent": "P-104",
+     "child": "A-22",
+     "qty": 1
+    },
+    {
+     "parent": "P-104",
+     "child": "A-31",
+     "qty": 1
+    },
+    {
+     "parent": "P-104",
+     "child": "A-41",
+     "qty": 1
+    },
+    {
+     "parent": "P-104",
+     "child": "C-901",
+     "qty": 1
+    },
+    {
+     "parent": "P-105",
+     "child": "A-12",
+     "qty": 1
+    },
+    {
+     "parent": "P-105",
+     "child": "A-40",
+     "qty": 1
+    },
+    {
+     "parent": "P-105",
+     "child": "C-902",
+     "qty": 2
+    },
+    {
+     "parent": "P-105",
+     "child": "C-900",
+     "qty": 1
+    },
+    {
+     "parent": "P-106",
+     "child": "A-12",
+     "qty": 2
+    },
+    {
+     "parent": "P-106",
+     "child": "A-50",
+     "qty": 1
+    },
+    {
+     "parent": "P-106",
+     "child": "A-41",
+     "qty": 1
+    },
+    {
+     "parent": "P-106",
+     "child": "C-902",
+     "qty": 4
+    },
+    {
+     "parent": "P-106",
+     "child": "C-901",
+     "qty": 1
+    },
+    {
+     "parent": "P-107",
+     "child": "A-11",
+     "qty": 1
+    },
+    {
+     "parent": "P-107",
+     "child": "A-20",
+     "qty": 1
+    },
+    {
+     "parent": "P-107",
+     "child": "A-30",
+     "qty": 1
+    },
+    {
+     "parent": "P-107",
+     "child": "A-41",
+     "qty": 1
+    },
+    {
+     "parent": "P-107",
+     "child": "C-903",
+     "qty": 1
+    },
+    {
+     "parent": "P-107",
+     "child": "C-900",
+     "qty": 1
+    },
+    {
+     "parent": "P-108",
+     "child": "A-10",
+     "qty": 1
+    },
+    {
+     "parent": "P-108",
+     "child": "A-20",
+     "qty": 1
+    },
+    {
+     "parent": "P-108",
+     "child": "A-30",
+     "qty": 1
+    },
+    {
+     "parent": "P-108",
+     "child": "A-42",
+     "qty": 1
+    },
+    {
+     "parent": "P-108",
+     "child": "C-900",
+     "qty": 1
+    },
+    {
+     "parent": "A-10",
+     "child": "A-60",
+     "qty": 1
+    },
+    {
+     "parent": "A-10",
+     "child": "C-100",
+     "qty": 1
+    },
+    {
+     "parent": "A-10",
+     "child": "C-110",
+     "qty": 1
+    },
+    {
+     "parent": "A-10",
+     "child": "C-200",
+     "qty": 4
+    },
+    {
+     "parent": "A-11",
+     "child": "A-61",
+     "qty": 1
+    },
+    {
+     "parent": "A-11",
+     "child": "C-101",
+     "qty": 1
+    },
+    {
+     "parent": "A-11",
+     "child": "C-111",
+     "qty": 1
+    },
+    {
+     "parent": "A-11",
+     "child": "C-200",
+     "qty": 6
+    },
+    {
+     "parent": "A-12",
+     "child": "A-60",
+     "qty": 2
+    },
+    {
+     "parent": "A-12",
+     "child": "C-112",
+     "qty": 1
+    },
+    {
+     "parent": "A-12",
+     "child": "C-102",
+     "qty": 1
+    },
+    {
+     "parent": "A-12",
+     "child": "C-200",
+     "qty": 8
+    },
+    {
+     "parent": "A-60",
+     "child": "C-300",
+     "qty": 6
+    },
+    {
+     "parent": "A-60",
+     "child": "C-310",
+     "qty": 1
+    },
+    {
+     "parent": "A-60",
+     "child": "C-320",
+     "qty": 1
+    },
+    {
+     "parent": "A-61",
+     "child": "C-300",
+     "qty": 12
+    },
+    {
+     "parent": "A-61",
+     "child": "C-311",
+     "qty": 1
+    },
+    {
+     "parent": "A-61",
+     "child": "C-320",
+     "qty": 2
+    },
+    {
+     "parent": "A-20",
+     "child": "C-400",
+     "qty": 2
+    },
+    {
+     "parent": "A-20",
+     "child": "C-410",
+     "qty": 2
+    },
+    {
+     "parent": "A-20",
+     "child": "C-420",
+     "qty": 2
+    },
+    {
+     "parent": "A-20",
+     "child": "C-201",
+     "qty": 4
+    },
+    {
+     "parent": "A-21",
+     "child": "C-401",
+     "qty": 3
+    },
+    {
+     "parent": "A-21",
+     "child": "C-411",
+     "qty": 2
+    },
+    {
+     "parent": "A-21",
+     "child": "C-201",
+     "qty": 6
+    },
+    {
+     "parent": "A-22",
+     "child": "A-20",
+     "qty": 2
+    },
+    {
+     "parent": "A-22",
+     "child": "C-412",
+     "qty": 1
+    },
+    {
+     "parent": "A-22",
+     "child": "C-201",
+     "qty": 4
+    },
+    {
+     "parent": "A-30",
+     "child": "C-500",
+     "qty": 1
+    },
+    {
+     "parent": "A-30",
+     "child": "C-510",
+     "qty": 1
+    },
+    {
+     "parent": "A-30",
+     "child": "C-520",
+     "qty": 4
+    },
+    {
+     "parent": "A-30",
+     "child": "C-201",
+     "qty": 2
+    },
+    {
+     "parent": "A-31",
+     "child": "C-501",
+     "qty": 1
+    },
+    {
+     "parent": "A-31",
+     "child": "C-511",
+     "qty": 1
+    },
+    {
+     "parent": "A-31",
+     "child": "C-521",
+     "qty": 2
+    },
+    {
+     "parent": "A-32",
+     "child": "C-502",
+     "qty": 1
+    },
+    {
+     "parent": "A-32",
+     "child": "C-510",
+     "qty": 2
+    },
+    {
+     "parent": "A-32",
+     "child": "C-520",
+     "qty": 6
+    },
+    {
+     "parent": "A-32",
+     "child": "C-201",
+     "qty": 4
+    },
+    {
+     "parent": "A-40",
+     "child": "C-600",
+     "qty": 1
+    },
+    {
+     "parent": "A-40",
+     "child": "C-610",
+     "qty": 1
+    },
+    {
+     "parent": "A-40",
+     "child": "C-620",
+     "qty": 1
+    },
+    {
+     "parent": "A-40",
+     "child": "C-320",
+     "qty": 1
+    },
+    {
+     "parent": "A-41",
+     "child": "C-601",
+     "qty": 1
+    },
+    {
+     "parent": "A-41",
+     "child": "C-610",
+     "qty": 1
+    },
+    {
+     "parent": "A-41",
+     "child": "C-620",
+     "qty": 1
+    },
+    {
+     "parent": "A-41",
+     "child": "C-320",
+     "qty": 2
+    },
+    {
+     "parent": "A-42",
+     "child": "A-40",
+     "qty": 1
+    },
+    {
+     "parent": "A-42",
+     "child": "C-630",
+     "qty": 1
+    },
+    {
+     "parent": "A-42",
+     "child": "C-640",
+     "qty": 1
+    },
+    {
+     "parent": "A-50",
+     "child": "C-650",
+     "qty": 1
+    },
+    {
+     "parent": "A-50",
+     "child": "C-320",
+     "qty": 2
+    },
+    {
+     "parent": "A-50",
+     "child": "C-200",
+     "qty": 4
+    }
+   ]
+  },
+  {
+   "id": "shiiresaki",
+   "label": "仕入先マスタ",
+   "note": "",
+   "fields": [
+    [
+     "id",
+     "仕入先ID"
+    ],
+    [
+     "name",
+     "名称"
+    ]
+   ],
+   "records": [
+    {
+     "id": "S01",
+     "name": "北浜電子部品（架空）"
+    },
+    {
+     "id": "S02",
+     "name": "中之島ねじ製作（架空）"
+    },
+    {
+     "id": "S03",
+     "name": "天満樹脂工業（架空）"
+    },
+    {
+     "id": "S04",
+     "name": "堂島金属加工（架空）"
+    },
+    {
+     "id": "S05",
+     "name": "本町電源機器（架空）"
+    },
+    {
+     "id": "S06",
+     "name": "淀屋橋梱包資材（架空）"
+    },
+    {
+     "id": "S07",
+     "name": "船場光学（架空）"
+    },
+    {
+     "id": "S08",
+     "name": "心斎橋ばね（架空）"
+    }
+   ]
+  },
+  {
+   "id": "juchu",
+   "label": "受注",
+   "note": "",
+   "fields": [
+    [
+     "id",
+     "受注ID"
+    ],
+    [
+     "product",
+     "商品"
+    ],
+    [
+     "qty",
+     "数量"
+    ],
+    [
+     "due",
+     "納期"
+    ],
+    [
+     "status",
+     "状態"
+    ]
+   ],
+   "records": [
+    {
+     "id": "O-1001",
+     "product": "P-101",
+     "qty": 60,
+     "due": "2027-03-15",
+     "status": "出荷済み"
+    },
+    {
+     "id": "O-1002",
+     "product": "P-104",
+     "qty": 60,
+     "due": "2027-01-19",
+     "status": "出荷済み"
+    },
+    {
+     "id": "O-1003",
+     "product": "P-107",
+     "qty": 40,
+     "due": "2027-02-13",
+     "status": "出荷済み"
+    },
+    {
+     "id": "O-1004",
+     "product": "P-102",
+     "qty": 120,
+     "due": "2027-03-20",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1005",
+     "product": "P-105",
+     "qty": 50,
+     "due": "2027-02-08",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1006",
+     "product": "P-108",
+     "qty": 60,
+     "due": "2027-03-21",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1007",
+     "product": "P-103",
+     "qty": 30,
+     "due": "2027-02-25",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1008",
+     "product": "P-106",
+     "qty": 120,
+     "due": "2027-03-11",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1009",
+     "product": "P-101",
+     "qty": 30,
+     "due": "2027-01-13",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1010",
+     "product": "P-104",
+     "qty": 120,
+     "due": "2027-03-17",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1011",
+     "product": "P-107",
+     "qty": 80,
+     "due": "2027-02-19",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1012",
+     "product": "P-102",
+     "qty": 60,
+     "due": "2027-02-17",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1013",
+     "product": "P-105",
+     "qty": 60,
+     "due": "2027-03-21",
+     "status": "未出荷"
+    },
+    {
+     "id": "O-1014",
+     "product": "P-108",
+     "qty": 80,
+     "due": "2027-02-25",
+     "status": "未出荷"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# 発注書の検証。通らないものは登録しない。
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix v:   <https://example.com/gyomu/vocab#> .
+@prefix s:   <https://example.com/gyomu/shapes#> .
+
+s:発注書 a sh:NodeShape ;
+    sh:targetClass v:発注書 ;
+    sh:property [ sh:path v:発注先 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class v:仕入先 ;
+                  sh:message "発注先は、仕入先マスタにある1社にする" ] ;
+    sh:property [ sh:path v:担当 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class v:利用者 ;
+                  sh:message "担当は、申請システムの利用者1人にする" ] ;
+    sh:property [ sh:path v:希望納期 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ;
+                  sh:message "希望納期は、日付で1つ書く" ] .
+
+s:発注明細 a sh:NodeShape ;
+    sh:targetClass v:発注明細 ;
+    sh:property [ sh:path v:所属発注書 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class v:発注書 ;
+                  sh:message "明細は、1枚の発注書に属する" ] ;
+    sh:property [ sh:path v:品目 ; sh:minCount 1 ; sh:maxCount 1 ; sh:class v:発注できる品目 ;
+                  sh:message "品目は、品目マスタにある現行の購入部品にする" ] ;
+    sh:property [ sh:path v:数量 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ;
+                  sh:message "数量は、1以上の整数で書く" ] .
