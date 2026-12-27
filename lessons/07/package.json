@@ -1,6 +1,7 @@
 {
   "name": "gyomu-graph",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "gen": "node tools/gen.ts",

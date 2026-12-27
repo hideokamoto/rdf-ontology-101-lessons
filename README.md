@@ -39,3 +39,9 @@ npm test
 ```
 
 テストが3件通れば、準備は終わりです。
+
+## ライセンス
+
+[MIT License](./LICENSE) です。
+
+`data/org-rules.ttl` の決まりは、W3C の [Organization Ontology](https://www.w3.org/ns/org.ttl) からの抜粋です。抜粋元は [PDDL 1.0](http://www.opendatacommons.org/licenses/pddl/1.0/) で公開されています。
